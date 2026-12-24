@@ -1,6 +1,49 @@
-<p align="center"><img src="banner.svg" alt="cnpj-alfanumerico" width="100%"></p>
+<p align="center"><img src="assets/gavi/cover-en.png" alt="GaviCNPJ" width="100%"></p>
 
-# cnpj-alfanumerico
+<h1 align="center">GaviCNPJ</h1>
+<p align="center"><b>Gets systems ready for Brazil's new alphanumeric company ID (2026).<br><sub>Prepara sistemas para o novo CNPJ com letras, que começa em 2026.</sub></b></p>
+
+<div align="center">
+
+
+
+</div>
+
+## ▶ See it working
+
+```console
+$ cnpj validate 12.ABC.345/01DE-35
+12.ABC.345/01DE-35  VÁLIDO
+
+$ cnpj gen --count 3 --masked
+D8.KUH.9T7/S7D4-49
+TA.KVP.T0L/HFYH-17
+T9.0TJ.KW1/R75W-13
+
+$ cnpj scan ./src
+src/cadastro.ts:1  regex \d{14} (só dígitos — não aceita letras)
+src/nota.js:8  parseInt(cnpj) (perde letras)
+
+2 ponto(s) de validação de CNPJ possivelmente incompatível(is) com alfanumérico.
+```
+
+## In 30 seconds
+
+| | |
+|---|---|
+| **The problem** | Legacy systems only accept numeric IDs and will break. |
+| **What it does** | Library that validates, generates, formats and finds where the ID is used in code. |
+| **The result** | A planned migration, no surprises in production. |
+| **Who it's for** | Developers of ERPs, e-commerce and registration systems. |
+
+## Em 30 segundos · PT-BR
+
+| | |
+|---|---|
+| **A dor** | Sistemas antigos só aceitam CNPJ com números e vão quebrar. |
+| **O que faz** | Biblioteca que valida, gera, formata e encontra no código onde o CNPJ é usado. |
+| **O resultado** | Migração planejada, sem susto em produção. |
+| **Para quem é** | Desenvolvedores de ERP, e-commerce e cadastros. |
 
 > Validate, generate, mask, batch-check and **scan legacy code** for Brazil's new **alphanumeric CNPJ** (effective 2026). Zero dependencies, TypeScript, works in Node and the browser.
 > PT-BR: Validar, gerar, mascarar, checar em lote e **varrer código legado** para o novo **CNPJ alfanumérico** (vigente em 2026). Sem dependências, TypeScript, Node e navegador.
