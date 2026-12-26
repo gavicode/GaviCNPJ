@@ -1,0 +1,26 @@
+name: testes
+# Compila e roda os testes a cada mudança, nas versões do Node com suporte.
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "24"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Instalar dependências sem rodar scripts
+        run: npm ci --ignore-scripts
+      - name: Compilar e testar
+        run: npm test
+      - name: Conferir o comando com o CNPJ de exemplo
+        run: node dist/src/cli.js validate 12.ABC.345/01DE-35
