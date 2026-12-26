@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * CLI do cnpj-alfanumerico.
+ * CLI do GaviCNPJ.
  *   cnpj validate <valor>                 valida um CNPJ (com ou sem máscara)
  *   cnpj gen [--count N] [--numeric] [--masked]   gera CNPJ(s) válido(s) para teste
  *   cnpj batch <arquivo>                  valida um CNPJ por linha (CSV/TXT), imprime relatório
@@ -93,7 +93,7 @@ function cmdScan(dir: string): number {
 }
 
 function usage(): number {
-  console.log(`cnpj-alfanumerico
+  console.log(`GaviCNPJ
   cnpj validate <valor>
   cnpj gen [--count N] [--numeric] [--masked]
   cnpj batch <arquivo>

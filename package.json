@@ -1,5 +1,5 @@
 {
-  "name": "cnpj-alfanumerico",
+  "name": "gavicnpj",
   "version": "0.1.0",
   "description": "Validação, geração, máscara, CLI, processamento em lote e scanner de legado para o CNPJ alfanumérico brasileiro (2026). Zero dependências. | Validate, generate, mask, CLI, batch and legacy-scan for Brazil's alphanumeric CNPJ.",
   "type": "module",
@@ -16,8 +16,9 @@
   ],
   "scripts": {
     "build": "tsc",
+    "prepare": "tsc",
     "test": "tsc && node --test dist/test/*.test.js",
-    "cli": "tsc && node dist/cli.js"
+    "cli": "tsc && node dist/src/cli.js"
   },
   "keywords": [
     "cnpj",

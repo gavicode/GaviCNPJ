@@ -60,15 +60,21 @@ Official example: `12.ABC.345/01DE-35`.
 
 ## Install / Instalar
 
+Straight from this repository / Direto deste repositório:
+
 ```sh
-npm install cnpj-alfanumerico
-npm run build   # gera dist/
+npm install github:gavicode/GaviCNPJ
+npx --no-install cnpj validate 12.ABC.345/01DE-35
 ```
+
+> **Not on npm yet.** An earlier version of this page said `npm install cnpj-alfanumerico`. That npm package is a separate project by another author, with a different API. If you installed it from here, run `npm uninstall cnpj-alfanumerico` and use the command above.
+>
+> **Ainda não está no npm.** Uma versão anterior desta página dizia `npm install cnpj-alfanumerico`. Esse pacote do npm é um projeto separado, de outro autor, com outra API. Se você o instalou por aqui, rode `npm uninstall cnpj-alfanumerico` e use o comando acima.
 
 ## API
 
 ```ts
-import { isValid, format, maskInput, generate, checkDigits, strip } from "cnpj-alfanumerico";
+import { isValid, format, maskInput, generate, checkDigits, strip } from "gavicnpj";
 
 isValid("12.ABC.345/01DE-35");   // true
 isValid("11222333000181");       // true (numérico clássico)
