@@ -1,7 +1,7 @@
 name: testes
 # Compila e roda os testes a cada mudança, nas versões do Node com suporte.
 on:
-  push: { branches: [main] }
+  push: { branches: ["**"] }
   pull_request:
 permissions:
   contents: read

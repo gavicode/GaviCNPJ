@@ -1,7 +1,7 @@
 name: security
 # Procura falhas conhecidas nas bibliotecas que o projeto usa.
 on:
-  push: { branches: [main, master] }
+  push: { branches: ["**"] }
   pull_request:
   schedule: [ { cron: "0 6 * * 1" } ]   # toda segunda 06:00 UTC
 permissions:
