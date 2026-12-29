@@ -113,4 +113,4 @@ IN RFB nº 2.229/2024 · NT COCAD/SUARA/RFB nº 49/2024 · Serpro.
 
 ## License
 
-MIT © gavicode
+MIT © GaviCode

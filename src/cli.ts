@@ -6,7 +6,7 @@
  *   cnpj batch <arquivo>                  valida um CNPJ por linha (CSV/TXT), imprime relatório
  *   cnpj scan <pasta>                     procura validação de CNPJ LEGADA (só-numérica) no código
  */
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join, extname } from "node:path";
 import { isValid, format, generate, strip } from "./cnpj.js";
 
@@ -37,7 +37,9 @@ function cmdGen(): number {
 
 function cmdBatch(file: string): number {
   if (!file) return usage();
-  const linhas = readFileSync(file, "utf8").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const texto = ler(file);
+  if (texto === null) return 2;
+  const linhas = texto.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   let ok = 0, bad = 0;
   for (const l of linhas) {
     const valor = l.split(/[;,\t]/)[0];
@@ -61,22 +63,49 @@ const LEGACY_PATTERNS: Array<[RegExp, string]> = [
 ];
 const SCAN_EXT = new Set([".js", ".ts", ".py", ".php", ".java", ".cs", ".go", ".rb", ".sql", ".kt"]);
 
+function motivoDe(erro: unknown): string {
+  return erro instanceof Error ? erro.message : String(erro);
+}
+
+/** Lista os arquivos de código. Não segue atalhos (links simbólicos), que podem formar um laço sem fim. */
 function walk(dir: string, out: string[] = []): string[] {
-  for (const name of readdirSync(dir)) {
-    if (/^(node_modules|\.git|dist|\.venv|\.next|vendor)$/.test(name)) continue;
-    const p = join(dir, name);
-    const st = statSync(p);
-    if (st.isDirectory()) walk(p, out);
-    else if (SCAN_EXT.has(extname(p))) out.push(p);
+  let itens;
+  try {
+    itens = readdirSync(dir, { withFileTypes: true });
+  } catch (erro) {
+    console.error(`pasta ignorada: ${motivoDe(erro)}`);
+    return out;
+  }
+  for (const item of itens) {
+    if (/^(node_modules|\.git|dist|\.venv|\.next|vendor)$/.test(item.name)) continue;
+    const p = join(dir, item.name);
+    if (item.isDirectory()) walk(p, out);
+    else if (item.isFile() && SCAN_EXT.has(extname(p))) out.push(p);
   }
   return out;
 }
 
+/** Conteúdo do arquivo, ou null com um aviso quando não dá para ler. */
+function ler(file: string): string | null {
+  try {
+    return readFileSync(file, "utf8");
+  } catch (erro) {
+    console.error(`arquivo ignorado: ${motivoDe(erro)}`);
+    return null;
+  }
+}
+
 function cmdScan(dir: string): number {
   if (!dir) return usage();
+  try {
+    readdirSync(dir);
+  } catch (erro) {
+    console.error(`não deu para ler a pasta: ${motivoDe(erro)}`);
+    return 2;
+  }
   let hits = 0;
   for (const file of walk(dir)) {
-    const linhas = readFileSync(file, "utf8").split(/\r?\n/);
+    const linhas = (ler(file) ?? "").split(/\r?\n/);
     linhas.forEach((linha, i) => {
       if (!/cnpj/i.test(linha)) return;
       for (const [re, motivo] of LEGACY_PATTERNS) {
